@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vert Canard — Programme Consolidé</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bleu:    #0d1b2a;
+  --bleu2:   #1b3a5c;
+  --bleu3:   #243f6e;
+  --or:      #c9a84c;
+  --or2:     #e8c97a;
+  --creme:   #f5f0e8;
+  --blanc:   #fdfcfa;
+  --rouge:   #b83232;
+  --vert:    #1a6b4a;
+  --teal:    #1a7a6e;
+  --gris:    #6b7280;
+  --gris2:   #e5e0d8;
+  --gris3:   #f0ede6;
+  --canard:  #1a7a6e;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body {
+  font-family: 'EB Garamond', serif;
+  background: var(--creme);
+  color: var(--bleu);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* ── HEADER ── */
+.cover {
+  background: linear-gradient(135deg, #0d4a3a 0%, #1a7a6e 50%, #12614f 100%);
+  color: var(--creme);
+  padding: 5rem 6rem 4rem;
+  position: relative;
+  overflow: hidden;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 50%;
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  bottom: -150px; left: 80px;
+  width: 350px; height: 350px;
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 50%;
+}
+.cover-label {
+  font-family: 'EB Garamond', serif;
+  font-size: .82rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--or);
+  margin-bottom: 1.2rem;
+  position: relative;
+  z-index: 1;
+}
+.cover h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.6rem;
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+  letter-spacing: -.01em;
+}
+.cover h1 .accent { color: var(--or); }
+.cover-sub {
+  font-size: 1rem;
+  color: rgba(245,240,232,.55);
+  max-width: 600px;
+  line-height: 1.8;
+  position: relative;
+  z-index: 1;
+  font-style: italic;
+}
+.cover-meta {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+}
+.cover-tag {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.25);
+  color: rgba(245,240,232,.9);
+  padding: .35rem 1rem;
+  border-radius: 20px;
+  font-size: .8rem;
+  letter-spacing: .08em;
+}
+
+/* ── NAV ── */
+nav {
+  background: var(--bleu2);
+  display: flex;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  border-bottom: 2px solid var(--or);
+  box-shadow: 0 2px 20px rgba(0,0,0,.3);
+}
+nav button {
+  background: none;
+  border: none;
+  color: rgba(245,240,232,.55);
+  padding: .9rem 1.3rem;
+  cursor: pointer;
+  font-family: 'EB Garamond', serif;
+  font-size: .82rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-bottom: 3px solid transparent;
+  transition: all .2s;
+  white-space: nowrap;
+}
+nav button:hover { color: var(--creme); background: rgba(255,255,255,.05); }
+nav button.active { color: var(--or); border-bottom-color: var(--or); }
+
+/* ── LAYOUT ── */
+.page { display: none; max-width: 1100px; margin: 0 auto; padding: 3rem 3rem 5rem; }
+.page.active { display: block; }
+
+/* ── SECTION TITLES ── */
+.ch {
+  margin: 3.5rem 0 1.5rem;
+  padding-bottom: .8rem;
+  border-bottom: 2px solid var(--or);
+  display: flex;
+  align-items: baseline;
+  gap: .8rem;
+}
+.ch h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--bleu);
+  line-height: 1.2;
+}
+.ch .icon { font-size: 1.4rem; }
+.ch2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--bleu2);
+  margin: 2rem 0 .8rem;
+  padding-left: .8rem;
+  border-left: 3px solid var(--or);
+}
+.ch3 {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--or);
+  margin: 1.5rem 0 .6rem;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--blanc);
+  border-radius: 6px;
+  padding: 1.5rem 1.8rem;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 1px 6px rgba(13,27,42,.06);
+  border-left: 4px solid var(--or);
+}
+.card.bleu { border-left-color: var(--bleu2); }
+.card.vert { border-left-color: var(--vert); }
+.card.rouge { border-left-color: var(--rouge); }
+.card.teal { border-left-color: var(--teal); }
+.card.dark { border-left-color: var(--bleu); background: var(--gris3); }
+
+/* ── KPI GRID ── */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 1rem;
+  margin: 1.2rem 0 1.8rem;
+}
+.kpi {
+  background: var(--bleu);
+  color: var(--creme);
+  border-radius: 6px;
+  padding: 1.2rem 1.3rem;
+  position: relative;
+  overflow: hidden;
+}
+.kpi::after {
+  content:'';
+  position:absolute;
+  bottom:-20px;right:-20px;
+  width:70px;height:70px;
+  border:1px solid rgba(201,168,76,.2);
+  border-radius:50%;
+}
+.kpi.vert { background: var(--vert); }
+.kpi.rouge { background: var(--rouge); }
+.kpi.teal { background: var(--teal); }
+.kpi.bleu2 { background: var(--bleu2); }
+.kpi-label { font-size: .67rem; letter-spacing: .14em; text-transform: uppercase; color: var(--or); margin-bottom: .35rem; }
+.kpi-val { font-family: 'Playfair Display', serif; font-size: 1.85rem; font-weight: 700; line-height: 1; }
+.kpi-sub { font-size: .73rem; color: rgba(245,240,232,.5); margin-top: .25rem; font-style: italic; }
+
+/* ── GRID ── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+/* ── TABLES ── */
+table { width: 100%; border-collapse: collapse; font-size: .87rem; }
+th {
+  background: var(--bleu);
+  color: var(--creme);
+  padding: .55rem .8rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  font-family: 'EB Garamond', serif;
+}
+th.r, td.r { text-align: right; }
+td { padding: .52rem .8rem; border-bottom: 1px solid var(--gris2); vertical-align: top; }
+tr:hover td { background: rgba(201,168,76,.04); }
+tr.total td { background: var(--bleu); color: var(--creme); font-weight: 700; }
+tr.pos td { background: #f0faf6; }
+tr.neg td { background: #fdf2f2; }
+tr.warn td { background: #fffbeb; }
+
+/* ── TAGS ── */
+.tag { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size: .7rem; font-weight: 600; font-family: 'EB Garamond', serif; }
+.tag.r { background: #fde8e8; color: #9b1c1c; }
+.tag.g { background: #d1fae5; color: #065f46; }
+.tag.o { background: #fef3c7; color: #78350f; }
+.tag.b { background: #dbeafe; color: #1e3a8a; }
+.tag.or { background: rgba(201,168,76,.15); color: #7a5c10; border: 1px solid rgba(201,168,76,.3); }
+.tag.gris { background: #f3f4f6; color: #374151; }
+
+/* ── NOTES ── */
+.note {
+  padding: 1rem 1.2rem;
+  border-radius: 5px;
+  font-size: .88rem;
+  line-height: 1.7;
+  margin: .9rem 0;
+}
+.note.r { background: #fef2f2; border-left: 3px solid var(--rouge); }
+.note.g { background: #f0fdf4; border-left: 3px solid var(--vert); }
+.note.o { background: #fffbeb; border-left: 3px solid #d97706; }
+.note.b { background: #eff6ff; border-left: 3px solid var(--bleu2); }
+.note.or { background: rgba(201,168,76,.07); border-left: 3px solid var(--or); }
+.note.dark { background: var(--gris3); border-left: 3px solid var(--bleu); }
+.note strong { font-weight: 700; }
+
+/* ── TOTAL BOX ── */
+.total-box {
+  background: var(--bleu);
+  color: var(--creme);
+  border-radius: 6px;
+  padding: 1.6rem 1.8rem;
+  margin-top: 1.5rem;
+}
+.total-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  color: var(--or);
+  margin-bottom: .9rem;
+  font-weight: 700;
+}
+.total-box table th { background: rgba(255,255,255,.1); color: var(--or2); }
+.total-box table td { border-color: rgba(255,255,255,.1); color: var(--creme); }
+.total-box table tr.total td { background: rgba(201,168,76,.2); color: var(--or2); }
+.total-box table tr.pos td { background: rgba(26,107,74,.3); color: #a7f3d0; }
+.total-box table tr.neg td { background: rgba(184,50,50,.3); color: #fecaca; }
+
+/* ── LEAD TEXT ── */
+.lead {
+  font-size: 1.08rem;
+  line-height: 1.8;
+  color: #2d3748;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+  border-left: 3px solid var(--or);
+  padding-left: 1.2rem;
+}
+
+/* ── PRINCIPE ── */
+.principes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.2rem 0; }
+.principe {
+  background: var(--blanc);
+  border-radius: 6px;
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  gap: .9rem;
+  align-items: flex-start;
+  box-shadow: 0 1px 5px rgba(13,27,42,.05);
+  border-top: 3px solid var(--or);
+}
+.principe .num {
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bleu);
+  color: var(--or);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.principe .txt { font-size: .9rem; line-height: 1.6; }
+.principe .txt strong { display: block; margin-bottom: .2rem; color: var(--bleu); }
+
+/* ── TIMELINE ── */
+.timeline { margin: 1.2rem 0; }
+.tl-item {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  align-items: flex-start;
+}
+.tl-badge {
+  flex: 0 0 60px;
+  background: var(--bleu2);
+  color: var(--or2);
+  text-align: center;
+  padding: .3rem .5rem;
+  border-radius: 4px;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-top: .1rem;
+}
+.tl-content { font-size: .88rem; line-height: 1.6; flex: 1; }
+
+/* ── SOURCE ── */
+sup { font-size: .65rem; color: var(--or); cursor: pointer; }
+.source-note { font-size: .75rem; color: var(--gris); font-style: italic; margin-top: .25rem; }
+
+/* ── BILAN FINAL ── */
+.bilan-box {
+  background: linear-gradient(135deg, var(--bleu) 0%, var(--bleu3) 100%);
+  border-radius: 8px;
+  padding: 2.5rem 2.8rem;
+  color: var(--creme);
+  margin: 2rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.bilan-box::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 280px; height: 280px;
+  border: 1px solid rgba(201,168,76,.12);
+  border-radius: 50%;
+}
+.bilan-box h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--or);
+  margin-bottom: .6rem;
+  position: relative;
+  z-index: 1;
+}
+.bilan-box p {
+  color: rgba(245,240,232,.7);
+  font-size: .95rem;
+  line-height: 1.8;
+  position: relative;
+  z-index: 1;
+}
+.bilan-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+.bk {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(201,168,76,.2);
+  border-radius: 6px;
+  padding: 1.1rem 1.2rem;
+}
+.bk-label { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--or); margin-bottom: .3rem; }
+.bk-val { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; line-height: 1; }
+.bk-val.pos { color: #6ee7b7; }
+.bk-val.neg { color: #fca5a5; }
+.bk-sub { font-size: .72rem; color: rgba(245,240,232,.45); margin-top: .2rem; font-style: italic; }
+
+/* ── FORM SECTION ── */
+.form-section {
+  background: var(--blanc);
+  border-radius: 8px;
+  padding: 2rem 2.4rem;
+  box-shadow: 0 2px 12px rgba(13,27,42,.07);
+  margin: 2rem 0;
+  border-top: 4px solid var(--canard);
+}
+.form-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--bleu);
+  margin-bottom: .5rem;
+}
+.form-section .sub { font-size: .9rem; color: var(--gris); margin-bottom: 1.5rem; font-style: italic; }
+.form-group { margin-bottom: 1.3rem; }
+.form-group label {
+  display: block;
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--bleu2);
+  margin-bottom: .5rem;
+}
+.form-group select, .form-group textarea, .form-group input[type="text"], .form-group input[type="email"] {
+  width: 100%;
+  padding: .7rem 1rem;
+  border: 1.5px solid var(--gris2);
+  border-radius: 5px;
+  font-family: 'EB Garamond', serif;
+  font-size: .95rem;
+  color: var(--bleu);
+  background: var(--creme);
+  transition: border-color .2s;
+  outline: none;
+}
+.form-group select:focus, .form-group textarea:focus, .form-group input:focus {
+  border-color: var(--or);
+}
+.form-group textarea { resize: vertical; min-height: 80px; }
+.rating-row {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+.rating-btn {
+  padding: .5rem 1rem;
+  border: 1.5px solid var(--gris2);
+  border-radius: 5px;
+  background: none;
+  cursor: pointer;
+  font-family: 'EB Garamond', serif;
+  font-size: .9rem;
+  color: var(--bleu);
+  transition: all .15s;
+}
+.rating-btn:hover, .rating-btn.active {
+  background: var(--bleu);
+  color: var(--or);
+  border-color: var(--bleu);
+}
+.form-submit {
+  background: var(--bleu);
+  color: var(--or);
+  border: none;
+  padding: .9rem 2.5rem;
+  border-radius: 5px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: all .2s;
+  margin-top: .5rem;
+}
+.form-submit:hover { background: var(--bleu2); transform: translateY(-1px); box-shadow: 0 4px 15px rgba(13,27,42,.2); }
+.form-submit:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.form-success {
+  display: none;
+  background: #f0fdf4;
+  border: 1.5px solid var(--vert);
+  border-radius: 5px;
+  padding: 1rem 1.3rem;
+  color: var(--vert);
+  font-size: .95rem;
+  margin-top: 1rem;
+}
+.section-form-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.5rem 0 1.5rem;
+}
+.section-form-divider::before, .section-form-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--gris2);
+}
+.section-form-divider span {
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gris);
+  white-space: nowrap;
+}
+
+/* ── PROGRESS BAR ── */
+.prog-row { display: flex; align-items: center; gap: .8rem; margin-bottom: .6rem; font-size: .84rem; }
+.prog-label { flex: 0 0 220px; text-align: right; color: var(--gris); }
+.prog-bg { flex: 1; background: var(--gris2); border-radius: 3px; height: 9px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 3px; background: var(--bleu2); }
+.prog-fill.vert { background: var(--vert); }
+.prog-fill.or { background: var(--or); }
+.prog-fill.rouge { background: var(--rouge); }
+.prog-val { flex: 0 0 70px; font-weight: 700; color: var(--bleu); }
+
+@media(max-width:900px){
+  .kpis, .g2, .g3 { grid-template-columns: 1fr; }
+  .cover { padding: 3rem 2rem 2.5rem; }
+  .cover h1 { font-size: 2.4rem; }
+  .page { padding: 2rem 1.5rem 4rem; }
+  .bilan-kpis { grid-template-columns: 1fr; }
+  .principes { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ COVER ══════════════ -->
+<div class="cover">
+  <div class="cover-label">Programme Politique — Document de Synthèse</div>
+  <h1>La France <span class="accent">Vert Canard</span></h1>
+  <div class="cover-sub">Un diagnostic sans complaisance de l'état du pays, et un programme complet, chiffré, pour le transformer.</div>
+  <div class="cover-meta">
+    <span class="cover-tag">Mai 2026</span>
+    <span class="cover-tag">Social-Souverainisme Écologique</span>
+    <span class="cover-tag">Intégralement Chiffré</span>
+    <span class="cover-tag">Sources Officielles</span>
+  </div>
+</div>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav>
+  <button class="active" onclick="show('etat',this)">① État des lieux</button>
+  <button onclick="show('philosophie',this)">② Philosophie</button>
+  <button onclick="show('ru',this)">③ Revenu Universel</button>
+  <button onclick="show('fiscal',this)">④ Fiscalité</button>
+  <button onclick="show('sante',this)">⑤ Santé</button>
+  <button onclick="show('education',this)">⑥ Éducation</button>
+  <button onclick="show('ecologie',this)">⑦ Écologie</button>
+  <button onclick="show('justice',this)">⑧ Justice</button>
+  <button onclick="show('institutions',this)">⑨ Institutions</button>
+  <button onclick="show('bilan',this)">⑩ Bilan</button>
+  <button onclick="show('avis',this)">💬 Avis</button>
+</nav>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE 1 : ÉTAT DES LIEUX -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page active" id="etat">
+
+  <div class="ch"><span class="icon">📊</span><h2>État des lieux — La France en 2025</h2></div>
+  <div class="lead">La France est une puissance économique de premier plan, mais son modèle budgétaire est structurellement déficitaire depuis 50 ans. Ce n'est pas une crise conjoncturelle — c'est un problème de fond que chaque programme sérieux doit affronter.</div>
+
+  <div class="ch2">L'essentiel en chiffres</div>
+  <div class="kpis">
+    <div class="kpi rouge">
+      <div class="kpi-label">Déficit public total</div>
+      <div class="kpi-val">~5,0% PIB</div>
+      <div class="kpi-sub">≈ −150 Md€ · objectif gouvernemental<br><span style="opacity:.6">Source : PLF 2025 / CGE 2025</span></div>
+    </div>
+    <div class="kpi rouge">
+      <div class="kpi-label">Dette officielle</div>
+      <div class="kpi-val">2 787 Md€</div>
+      <div class="kpi-sub">93% PIB · +44 Md€ vs 2024<br><span style="opacity:.6">Source : CGE 2025, Cour des Comptes</span></div>
+    </div>
+    <div class="kpi rouge">
+      <div class="kpi-label">Dette réelle (cachée incluse)</div>
+      <div class="kpi-val">~4 375 Md€</div>
+      <div class="kpi-sub">~146% PIB avec retraites fonctionnaires<br><span style="opacity:.6">Source : CGE 2025 + engagements HB</span></div>
+    </div>
+    <div class="kpi rouge">
+      <div class="kpi-label">Charge de la dette / an</div>
+      <div class="kpi-val">61,3 Md€</div>
+      <div class="kpi-sub">+10% vs 2024 · 2e poste discrétionnaire<br><span style="opacity:.6">Source : PLF 2025</span></div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card rouge">
+      <div class="ch3">Déficit de l'État — deux lectures</div>
+      <p style="font-size:.88rem;margin-bottom:.8rem">Deux chiffres coexistent sur le déficit 2025 de l'État, ce qui crée de la confusion. Le déficit <strong>budgétaire</strong> (lecture de trésorerie) est de <strong>−7 Md€</strong>. Le déficit <strong>comptable</strong> certifié par la Cour des Comptes est de <strong>−129,5 Md€</strong>. Le second est le seul à donner une image économiquement sincère.</p>
+      <div class="note r"><strong>Source : Compte Général de l'État 2025 (CGE), certifié Cour des Comptes</strong> — Le CGE inclut les amortissements, provisions et variations patrimoniales que le budget classique ignore.</div>
+    </div>
+    <div class="card">
+      <div class="ch3">Dépenses publiques consolidées 2025</div>
+      <table>
+        <thead><tr><th>Entité</th><th class="r">Dépenses</th><th class="r">Solde</th></tr></thead>
+        <tbody>
+          <tr><td>Budget de l'État (PLF)</td><td class="r">823 Md€</td><td class="r"><span class="tag r">−7 Md€ budg.</span></td></tr>
+          <tr><td>Sécurité Sociale (ROBSS + FSV)</td><td class="r">662 Md€</td><td class="r"><span class="tag r">−16 Md€</span></td></tr>
+          <tr><td>Collectivités territoriales</td><td class="r">~300 Md€</td><td class="r"><span class="tag o">≈ 0</span></td></tr>
+          <tr class="total"><td><strong>Total finances publiques</strong></td><td class="r">~1 485 Md€</td><td class="r">~−150 Md€</td></tr>
+        </tbody>
+      </table>
+      <div class="source-note">Source : PLF 2025 (Excel officiel), PLFSS 2025</div>
+    </div>
+  </div>
+
+  <div class="ch2">Les postes de dépenses — ce qui est pilotable et ce qui ne l'est pas</div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Mission budgétaire</th><th class="r">Montant (Md€)</th><th class="r">% total</th><th>Pilotabilité</th></tr></thead>
+      <tbody>
+        <tr class="neg"><td>Remboursements & dégrèvements fiscaux</td><td class="r">147,1</td><td class="r">17,9%</td><td><span class="tag r">Automatique</span></td></tr>
+        <tr class="warn"><td>Avances aux collectivités territoriales</td><td class="r">134,1</td><td class="r">16,3%</td><td><span class="tag o">Neutre</span></td></tr>
+        <tr><td>Enseignement scolaire</td><td class="r">88,8</td><td class="r">10,8%</td><td><span class="tag o">95% masse salariale</span></td></tr>
+        <tr><td>Pensions fonctionnaires (CAS)</td><td class="r">68,5</td><td class="r">8,3%</td><td><span class="tag r">Quasi-automatique</span></td></tr>
+        <tr class="neg"><td><strong>Charge de la dette</strong></td><td class="r"><strong>61,3</strong></td><td class="r">7,5%</td><td><span class="tag r">Argent stérile — aucune contrepartie</span></td></tr>
+        <tr><td>Défense nationale</td><td class="r">60,0</td><td class="r">7,3%</td><td><span class="tag o">LPM engagée</span></td></tr>
+        <tr><td>Recherche & enseignement supérieur</td><td class="r">31,3</td><td class="r">3,8%</td><td><span class="tag b">Pilotable</span></td></tr>
+        <tr><td>Justice</td><td class="r">12,5</td><td class="r">1,5%</td><td><span class="tag r">Sous-doté</span></td></tr>
+        <tr><td>Écologie & mobilités</td><td class="r">20,5</td><td class="r">2,5%</td><td><span class="tag b">Pilotable</span></td></tr>
+      </tbody>
+    </table>
+    <div class="note r">La charge de la dette (61 Md€) dépasse à elle seule le budget de la Justice, l'Agriculture, la Culture, la Santé hors Sécu et les Sports <strong>réunis</strong>. C'est de l'argent qui part sans aucune contrepartie pour les Français. <span class="source-note">Source : PLF 2025 (crédits de paiement)</span></div>
+  </div>
+
+  <div class="ch2">La Sécurité Sociale — une bombe à retardement démographique</div>
+  <div class="card bleu">
+    <table>
+      <thead><tr><th>Branche</th><th class="r">Dépenses</th><th class="r">Solde 2025</th><th class="r">Solde 2019</th><th>Tendance</th></tr></thead>
+      <tbody>
+        <tr class="neg"><td>🏥 Maladie (ONDAM : 264 Md€)</td><td class="r">260,8 Md€</td><td class="r">−13,4 Md€</td><td class="r">−1,5 Md€</td><td>Déficit ×9 en 6 ans. Ségur coûte +13 Md€ pérennes/an</td></tr>
+        <tr class="neg"><td>👴 Vieillesse (retraites de base)</td><td class="r">300,2 Md€</td><td class="r">−3,1 Md€</td><td class="r">−1,3 Md€</td><td>Réforme 2023 apporte +4 Md€/an — insuffisant face au choc démographique 2025–2040</td></tr>
+        <tr><td>👨‍👩‍👧 Famille</td><td class="r">59,7 Md€</td><td class="r">0 Md€</td><td class="r">+1,5 Md€</td><td>Équilibre fragilisé par la baisse de natalité</td></tr>
+        <tr class="neg"><td>🦽 Autonomie</td><td class="r">42,4 Md€</td><td class="r">−0,4 Md€</td><td class="r">n/a</td><td>+50% depuis création en 2021. EHPAD en crise structurelle.</td></tr>
+        <tr class="neg total"><td><strong>Total ROBSS + FSV</strong></td><td class="r"><strong>661,5 Md€</strong></td><td class="r"><strong>−16,0 Md€</strong></td><td class="r">−1,7 Md€</td><td>Déficit multiplié par ~10 hors Covid</td></tr>
+      </tbody>
+    </table>
+    <div class="source-note">Source : PLFSS 2025 (dossier de presse officiel)</div>
+  </div>
+
+  <div class="ch2">La dette cachée — ce que le gouvernement ne montre pas</div>
+  <div class="note r"><strong>1 428 Md€ d'engagements de retraite des fonctionnaires hors bilan.</strong> Ce montant représente la valeur actualisée de toutes les pensions futures dues aux 5,5 millions de fonctionnaires actifs et retraités. Il n'apparaît pas dans la dette officielle de 2 787 Md€. Si on l'y intègre, la dette réelle de l'État approche <strong>4 200 Md€, soit ~140% du PIB</strong>. La Cour des Comptes demande depuis 2006 qu'il soit intégré dans les indicateurs officiels. <span class="source-note">Source : CGE 2025, engagements hors bilan, tableau p.201</span></div>
+
+  <div class="ch2">Contexte politique et relations internationales</div>
+  <div class="g2">
+    <div class="card">
+      <div class="ch3">Situation politique intérieure</div>
+      <table>
+        <thead><tr><th>Sujet</th><th>Réalité des chiffres</th></tr></thead>
+        <tbody>
+          <tr class="neg"><td><strong>Retraites</strong></td><td>300 Md€ de dépenses, déficit −3,1 Md€. La réforme 2023 est insuffisante. Choc démographique jusqu'en 2040. <span class="source-note">Source : PLFSS 2025</span></td></tr>
+          <tr class="neg"><td><strong>Santé — accès aux soins</strong></td><td>15 000 médecins manquants estimés. 6 millions de Français sans médecin traitant. <span class="source-note">Source : DREES janv. 2025</span></td></tr>
+          <tr class="warn"><td><strong>Coût du travail</strong></td><td>~80 Md€ d'allègements de cotisations patronales en 2023. La "trappe à bas salaires" freine les augmentations. <span class="source-note">Source : CGE 2025</span></td></tr>
+          <tr><td><strong>Fraude fiscale</strong></td><td>Entre 20 et 80 Md€/an selon les périmètres. 100 Md€ de niches fiscales dont beaucoup n'ont jamais été évaluées. <span class="source-note">Source : Cour des Comptes, Recommandations 2025</span></td></tr>
+          <tr class="neg"><td><strong>Justice sous-dotée</strong></td><td>11 juges pour 100 000 habitants vs moyenne EU de 21. Prisons à 130% de capacité. Budget : 12,5 Md€, 1,5% des dépenses. <span class="source-note">Source : PLF 2025, CEPEJ 2024</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="ch3">Contexte européen et international</div>
+      <table>
+        <thead><tr><th>Sujet</th><th>Situation</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Contribution UE</strong></td><td>23 Md€/an versés à l'UE + 68,2 Md€ d'engagement au titre de NextGenerationEU. <span class="source-note">Source : PLF 2025</span></td></tr>
+          <tr class="warn"><td><strong>Contraintes européennes</strong></td><td>Le Pacte de stabilité impose un retour sous 3% de déficit. Procédure pour déficit excessif ouverte contre la France. <span class="source-note">Source : Commission européenne 2025</span></td></tr>
+          <tr><td><strong>Taux et marchés</strong></td><td>363 Md€ de dette à refinancer en 2026. La remontée des taux depuis 2022 produit ses effets : charge d'intérêts +10% en 2025. <span class="source-note">Source : CGE 2025</span></td></tr>
+          <tr class="neg"><td><strong>Dépendance énergétique</strong></td><td>La France dépend encore des importations fossiles. Facture énergétique nationale estimée à 15–30 Md€/an hors nucléaire. <span class="source-note">Source : SFEN déc. 2025</span></td></tr>
+          <tr><td><strong>Optimisation fiscale GAFA</strong></td><td>Profits logés dans des filiales EU à 1% d'impôt. Manque à gagner estimé : 10–20 Md€/an pour la France. <span class="source-note">Source : Observatoire fiscal UE</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="note dark"><strong>Conclusion :</strong> La France n'a plus de "marge de manœuvre budgétaire libre". Tout programme sérieux doit (1) identifier des recettes nouvelles ciblées et justifiées, (2) opérer des réallocations de dépenses existantes, (3) s'inscrire dans un plan de désendettement crédible sur 10–15 ans. La question centrale n'est pas "combien dépenser" mais <em>"comment financer"</em> et <em>"qui contribue à l'effort collectif"</em>. <span class="source-note">Source : CGE 2025, analyse politique — onglet ⑧</span></div>
+
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE 2 : PHILOSOPHIE -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="philosophie">
+
+  <div class="ch"><span class="icon">🧭</span><h2>Philosophie de Vert Canard</h2></div>
+  <div class="lead">Vert Canard est une synthèse originale — un social-souverainisme écologique, quelque part entre le gaullisme social, une écologie dirigiste de type nordique, et un libéralisme économique encadré. Ce n'est pas un programme partisan existant.</div>
+
+  <div class="note or"><strong>Famille idéologique :</strong> Social-souverainisme écologique. Ce positionnement assume des tensions internes, mais les assume explicitement plutôt que de les esquiver.</div>
+
+  <div class="ch2">Les six principes fondateurs</div>
+  <div class="principes">
+    <div class="principe">
+      <div class="num">1</div>
+      <div class="txt"><strong>Socle universel de survie</strong>L'État garantit à chaque citoyen les moyens de survivre dignement. Personne ne tombe en dessous d'un minimum vital. C'est un <em>droit</em>, pas une assistance.</div>
+    </div>
+    <div class="principe">
+      <div class="num">2</div>
+      <div class="txt"><strong>Orientation forte de la consommation</strong>L'État ne se contente pas de donner — il guide vers une consommation durable, locale, saine, via le fléchage du Revenu Universel et la modulation de la TVA.</div>
+    </div>
+    <div class="principe">
+      <div class="num">3</div>
+      <div class="txt"><strong>Libéralisme encadré</strong>Au-delà du socle, chacun est libre de travailler, entreprendre, s'enrichir. Plus tu gagnes, plus tu gardes — l'effort est récompensé. La flat tax unique est le symbole de cette égalité devant l'impôt.</div>
+    </div>
+    <div class="principe">
+      <div class="num">4</div>
+      <div class="txt"><strong>Souveraineté nationale</strong>La France se concentre sur les Français. Les politiques publiques servent d'abord les citoyens français et les résidents contributeurs. Rapport de force assumé avec l'UE.</div>
+    </div>
+    <div class="principe">
+      <div class="num">5</div>
+      <div class="txt"><strong>Écologie dirigiste</strong>La transition écologique n'est pas optionnelle — elle est imposée par l'État via les prix, les interdictions, les investissements massifs. Nucléaire, ferroviaire, isolation, agriculture bio.</div>
+    </div>
+    <div class="principe">
+      <div class="num">6</div>
+      <div class="txt"><strong>État fort et simplifié</strong>Moins d'agences, moins de ministères, moins de cumuls. Mais un État qui assume ses choix, investit massivement là où c'est nécessaire, et n'a pas peur de trancher.</div>
+    </div>
+  </div>
+
+  <div class="ch2">Les tensions internes — assumées, pas esquivées</div>
+  <div class="card rouge">
+    <table>
+      <thead><tr><th>Tension</th><th>Position retenue</th></tr></thead>
+      <tbody>
+        <tr><td>État fort vs simplification administrative</td><td>Assumé : simplifier le mille-feuille <em>en haut</em>, investir massivement <em>dans les services essentiels</em>. Ce n'est pas contradictoire.</td></tr>
+        <tr><td>Flat tax (libérale) vs redistribution (sociale)</td><td>Le RU est la redistribution. La flat tax est le moteur. Les deux ensemble forment un système cohérent.</td></tr>
+        <tr><td>Protectionnisme vs appartenance à l'UE</td><td>Bras de fer assumé avec l'UE. Une grande partie du volet protectionniste nécessite une renégociation des traités.</td></tr>
+        <tr><td>Écologie dirigiste vs liberté économique</td><td>La liberté s'arrête où commence la destruction commune. L'État impose les règles du jeu écologique, les acteurs jouent librement dedans.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE 3 : REVENU UNIVERSEL -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="ru">
+
+  <div class="ch"><span class="icon">💶</span><h2>Revenu Universel — Architecture</h2></div>
+  <div class="lead">La mesure centrale du programme : remplacer progressivement le système fragmenté d'aides sociales par un revenu universel inconditionnel, fléché vers des usages essentiels et durables.</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-label">RU adulte (18 ans+)</div><div class="kpi-val">950 €/mois</div><div class="kpi-sub">Minimum vital réel hors Paris</div></div>
+    <div class="kpi"><div class="kpi-label">RU enfant</div><div class="kpi-val">475 €/mois</div><div class="kpi-sub">50% du RU adulte — versé aux parents</div></div>
+    <div class="kpi rouge"><div class="kpi-label">Coût brut annuel</div><div class="kpi-val">682 Md€</div><div class="kpi-sub">52M adultes + 15,6M enfants</div></div>
+    <div class="kpi vert"><div class="kpi-label">Coût net (après économies)</div><div class="kpi-val">~551 Md€</div><div class="kpi-sub">Après suppression des aides actuelles</div></div>
+  </div>
+
+  <div class="ch2">Pourquoi 950 € — le calcul du minimum vital réel</div>
+  <div class="g2">
+    <div class="card">
+      <table>
+        <thead><tr><th>Poste de dépense mensuel</th><th class="r">Montant estimé</th></tr></thead>
+        <tbody>
+          <tr><td>Loyer (studio zone rurale / moyenne)</td><td class="r">350 – 450 €</td></tr>
+          <tr><td>Alimentation (base, bio local)</td><td class="r">200 – 250 €</td></tr>
+          <tr><td>Énergie (électricité, chauffage)</td><td class="r">80 – 100 €</td></tr>
+          <tr><td>Transport (indispensable en milieu rural)</td><td class="r">150 – 200 €</td></tr>
+          <tr><td>Hygiène / santé courante</td><td class="r">50 – 80 €</td></tr>
+          <tr class="total"><td>Total minimum vital estimé</td><td class="r"><strong>830 – 1 080 €</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="note o">800 € est insuffisant si le transport est inclus. <strong>950 € est le vrai minimum</strong>, en complément du système de bons qui couvre une partie des postes.</div>
+    </div>
+
+    <div class="card vert">
+      <div class="ch3">Fléchage du RU — Système de bons (modèle belge adapté)</div>
+      <table>
+        <thead><tr><th>Catégorie</th><th>Usage autorisé</th><th class="r">Part</th></tr></thead>
+        <tbody>
+          <tr class="pos"><td>🥦 Alimentation</td><td>Produits bio, locaux, français, marchés</td><td class="r">~35%</td></tr>
+          <tr class="pos"><td>🏠 Logement</td><td>Loyer, charges, énergie</td><td class="r">~40%</td></tr>
+          <tr class="pos"><td>🚌 Transport vert</td><td>Train, bus, vélo, covoiturage</td><td class="r">~15%</td></tr>
+          <tr class="pos"><td>🎭 Sport & Culture</td><td>Salles, spectacles, livres</td><td class="r">~10%</td></tr>
+        </tbody>
+      </table>
+      <div class="note b">Infrastructure numérique nécessaire : carte RU segmentée + système de certification des commerces. Coût one-shot estimé : <strong>3–5 Md€</strong>. Référence : chèques-repas belges, portés par l'État à échelle nationale.</div>
+    </div>
+  </div>
+
+  <div class="ch2">Conditions d'éligibilité — une progressivité assumée</div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Population</th><th>Condition</th><th class="r">Niveau RU</th><th>Statut</th></tr></thead>
+      <tbody>
+        <tr class="pos"><td>Citoyen français / naturalisé</td><td>18 ans et +</td><td class="r">100% — 950 €</td><td><span class="tag g">Fixé</span></td></tr>
+        <tr class="pos"><td>Ressortissant UE travaillant en France</td><td>Cotise en France</td><td class="r">100% (hypothèse UE)</td><td><span class="tag or">Dépend UE</span></td></tr>
+        <tr><td>Étranger hors-UE — 0 à 2 ans de cotisation</td><td>Travaille, paie impôts</td><td class="r">0%</td><td><span class="tag b">Fixé</span></td></tr>
+        <tr><td>Étranger hors-UE — 2 à 4 ans</td><td>Travaille, paie impôts</td><td class="r">25% — 238 €</td><td><span class="tag b">Fixé</span></td></tr>
+        <tr><td>Étranger hors-UE — 4 à 6 ans</td><td>Travaille, paie impôts</td><td class="r">50% — 475 €</td><td><span class="tag b">Fixé</span></td></tr>
+        <tr><td>Étranger hors-UE — 6 à 8 ans</td><td>Travaille, paie impôts</td><td class="r">75% — 713 €</td><td><span class="tag b">Fixé</span></td></tr>
+        <tr class="pos"><td>Étranger hors-UE — 8 ans et +</td><td>Travaille, paie impôts</td><td class="r">100% — 950 €</td><td><span class="tag b">Fixé</span></td></tr>
+        <tr class="neg"><td>Sans papiers / sans cotisation</td><td>—</td><td class="r">0%</td><td><span class="tag r">Exclu</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ch2">Les aides remplacées — et les économies générées</div>
+  <div class="card vert">
+    <table>
+      <thead><tr><th>Aide supprimée</th><th class="r">Montant actuel</th><th class="r">Économie réelle</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>RSA + Prime d'activité</td><td class="r">30 Md€</td><td class="r">28 Md€</td><td>Quasi-intégralement remplacé</td></tr>
+        <tr><td>APL (aides au logement)</td><td class="r">20 Md€</td><td class="r">18 Md€</td><td>Intégré dans le bon "logement"</td></tr>
+        <tr><td>Allocations familiales</td><td class="r">35 Md€</td><td class="r">20 Md€</td><td>RU enfant remplace partiellement</td></tr>
+        <tr><td>Aides alimentaires</td><td class="r">5 Md€</td><td class="r">5 Md€</td><td>Remplacé par bon alimentation</td></tr>
+        <tr><td>AAH (handicap) — partiel</td><td class="r">12 Md€</td><td class="r">5 Md€</td><td>RU insuffisant pour cas lourds — maintien partiel</td></tr>
+        <tr><td>Chômage — part État</td><td class="r">40 Md€</td><td class="r">15 Md€</td><td>Financé aussi par cotisations patronales</td></tr>
+        <tr><td>Retraites — transition progressive pour &lt;45 ans</td><td class="r">300 Md€</td><td class="r">15 Md€ an 1</td><td>Transition 30 ans — voir section retraites</td></tr>
+        <tr class="total"><td><strong>Total économies</strong></td><td class="r">442 Md€</td><td class="r"><strong>106 Md€</strong></td><td></td></tr>
+      </tbody>
+    </table>
+    <div class="source-note">Sources : PLF 2025, PLFSS 2025, calculs internes programme</div>
+  </div>
+
+  <div class="ch2">La transition — le défi des retraites</div>
+  <div class="note r"><strong>C'est le risque principal du programme.</strong> Pendant 15–20 ans, l'État paie simultanément les retraites des générations actuelles (droits acquis, intégralement préservés) et le RU pour tous. Ce surcoût de transition doit être anticipé et financé.</div>
+  <div class="card rouge">
+    <table>
+      <thead><tr><th>Période</th><th class="r">Surcoût annuel estimé</th><th>Explication</th></tr></thead>
+      <tbody>
+        <tr class="neg"><td>Années 1–5</td><td class="r">80–120 Md€/an</td><td>Double paiement : retraites actuelles + RU pour tous</td></tr>
+        <tr class="neg"><td>Années 5–15</td><td class="r">40–80 Md€/an</td><td>Décès progressifs des retraités, réduction du stock</td></tr>
+        <tr class="warn"><td>Années 15–25</td><td class="r">10–30 Md€/an</td><td>Quasi-extinction du régime ancien</td></tr>
+        <tr class="pos"><td>Années 25+</td><td class="r">0 (excédent)</td><td>Régime de croisière atteint — +59 Md€/an</td></tr>
+      </tbody>
+    </table>
+    <div class="note o"><strong>Message politique honnête :</strong> "Vous cotisez pour les retraités actuels, pas pour vous. Vous, vous aurez le RU à vie. C'est différent mais c'est <em>garanti</em>." La contrepartie : le RU est universel et inconditionnel — là où la retraite dépend des trimestres cotisés.</div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE 4 : FISCALITÉ -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="fiscal">
+
+  <div class="ch"><span class="icon">⚖️</span><h2>Fiscalité — Flat Tax 28% et fermeture des trous</h2></div>
+  <div class="lead">Le programme repose sur un impôt unique à taux plat de 28% sur une assiette large et hermétique. La flat tax n'est juste que si personne n'y échappe. C'est la condition sine qua non de l'équilibre budgétaire.</div>
+
+  <div class="ch2">L'assiette fiscale — ce qui est inclus, ce qui est préservé</div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Catégorie de revenus</th><th class="r">Masse annuelle</th><th>Inclus ?</th></tr></thead>
+      <tbody>
+        <tr class="pos"><td>Salaires nets imposables</td><td class="r">~900 Md€</td><td><span class="tag g">✅ Oui</span></td></tr>
+        <tr class="pos"><td>Revenus des indépendants / TNS</td><td class="r">~120 Md€</td><td><span class="tag g">✅ Oui</span></td></tr>
+        <tr class="pos"><td>Dividendes et revenus du capital</td><td class="r">~80 Md€</td><td><span class="tag g">✅ Oui — trous à fermer</span></td></tr>
+        <tr class="pos"><td>Plus-values réalisées</td><td class="r">~50 Md€</td><td><span class="tag g">✅ Oui</span></td></tr>
+        <tr class="pos"><td>Revenus fonciers (loyers)</td><td class="r">~40 Md€</td><td><span class="tag g">✅ Oui</span></td></tr>
+        <tr class="pos"><td>Pensions et retraites (transitoire)</td><td class="r">~340 Md€</td><td><span class="tag g">✅ Oui pendant transition</span></td></tr>
+        <tr class="warn"><td>PEA et Assurance-vie</td><td class="r">~1 900 Md€ encours</td><td><span class="tag or">⚠ Préservés — épargne classes moyennes</span></td></tr>
+        <tr class="total"><td><strong>Total assiette large</strong></td><td class="r">~1 530 Md€</td><td>Recette à 28% : <strong>428 Md€</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="note b">PEA et Assurance-vie sont délibérément préservés pour encourager l'investissement des classes moyennes. Les supprimer pénaliserait les épargnants ordinaires, pas seulement les riches.</div>
+  </div>
+
+  <div class="ch2">Les trous de l'assiette — fermeture et gains</div>
+  <div class="g2">
+    <div class="card">
+      <div class="ch3">① Holdings familiales — le trou le plus massif</div>
+      <p style="font-size:.88rem;margin-bottom:.8rem;line-height:1.7">Les dirigeants gardent les bénéfices dans des holdings sans les "sortir" — donc sans jamais les taxer. Parfaitement légal aujourd'hui.</p>
+      <table>
+        <thead><tr><th>Situation</th><th>Règle proposée</th></tr></thead>
+        <tbody>
+          <tr class="pos"><td>Bénéfices réinvestis dans l'entreprise</td><td>Exonérés ✅</td></tr>
+          <tr class="pos"><td>Réinvestissement écologie / secteurs prioritaires</td><td>Déduction supplémentaire ✅</td></tr>
+          <tr class="neg"><td>Bénéfices en holding sans réinvestissement prouvé</td><td>Taxés à 28% comme revenus ❌</td></tr>
+        </tbody>
+      </table>
+      <div class="note g">Gain estimé : <strong>15–25 Md€</strong></div>
+    </div>
+    <div class="card">
+      <div class="ch3">② Plus-values latentes</div>
+      <p style="font-size:.88rem;margin-bottom:.8rem;line-height:1.7">Tant qu'on ne vend pas ses actions ou son patrimoine, aucune taxe. Des patrimoines de plusieurs milliards peuvent exister sans générer un euro d'impôt.</p>
+      <table>
+        <thead><tr><th>Mécanisme</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Exit tax renforcée</td><td>Payable immédiatement au départ fiscal, non contournable</td></tr>
+          <tr><td>Taxation annuelle au-delà de 2–3 M€</td><td>1–2% sur valeur de marché du patrimoine financier</td></tr>
+        </tbody>
+      </table>
+      <div class="note g">Gain estimé : <strong>10–20 Md€</strong></div>
+    </div>
+    <div class="card">
+      <div class="ch3">③ Montages européens / GAFA</div>
+      <table>
+        <thead><tr><th>Approche</th><th>Faisabilité</th></tr></thead>
+        <tbody>
+          <tr class="pos"><td>Taxe sur le CA réalisé en France (GAFA élargie)</td><td><span class="tag g">Applicable unilatéralement</span></td></tr>
+          <tr><td>Règle de substance économique</td><td><span class="tag o">Nécessite accord UE</span></td></tr>
+          <tr><td>Retenue à la source vers paradis fiscaux</td><td><span class="tag o">Partiellement possible</span></td></tr>
+        </tbody>
+      </table>
+      <div class="note g">Gain estimé : <strong>10–20 Md€</strong></div>
+    </div>
+    <div class="card">
+      <div class="ch3">④ DGFiP — Investissement IA anti-fraude</div>
+      <p style="font-size:.88rem;margin-bottom:.8rem;line-height:1.7">La DGFiP a déjà les données — il manque la puissance de calcul et les algorithmes pour les exploiter systématiquement.</p>
+      <div class="note g"><strong>Investissement :</strong> 500 M€ à 1 Md€ (one-shot)<br><strong>Retour estimé :</strong> 20–30 Md€/an de fraude supplémentaire détectée<br><strong>ROI :</strong> meilleur retour sur investissement de tout le programme</div>
+    </div>
+  </div>
+
+  <div class="total-box">
+    <h3>Récapitulatif des gains — Fermeture de l'assiette</h3>
+    <table>
+      <thead><tr><th>Source</th><th class="r">Gain estimé</th></tr></thead>
+      <tbody>
+        <tr class="pos"><td>Holdings familiales</td><td class="r">15–25 Md€</td></tr>
+        <tr class="pos"><td>Plus-values latentes + exit tax</td><td class="r">10–20 Md€</td></tr>
+        <tr class="pos"><td>Montages européens / GAFA élargi</td><td class="r">10–20 Md€</td></tr>
+        <tr class="pos"><td>Revenus fonciers (micro-foncier, SCI)</td><td class="r">8–12 Md€</td></tr>
+        <tr class="pos"><td>DGFiP IA — fraude détectée</td><td class="r">20–30 Md€</td></tr>
+        <tr class="total"><td>Total gains fermeture assiette</td><td class="r"><strong>63–107 Md€</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ch2">Modulation de la TVA — orienter la consommation</div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Catégorie</th><th>TVA actuelle</th><th>TVA proposée</th><th>Objectif</th></tr></thead>
+      <tbody>
+        <tr class="pos"><td>Produits bio, locaux, français</td><td>5,5%</td><td>0 – 2%</td><td>Encourager la consommation saine et locale</td></tr>
+        <tr class="pos"><td>Produits de première nécessité</td><td>5,5%</td><td>0%</td><td>Pouvoir d'achat des plus modestes</td></tr>
+        <tr><td>Produits standard</td><td>20%</td><td>20%</td><td>Inchangé</td></tr>
+        <tr class="neg"><td>Alcool, tabac, malbouffe industrielle</td><td>20%</td><td>30 – 40%</td><td>Dissuader + financer santé</td></tr>
+        <tr class="neg"><td>Luxe</td><td>20%</td><td>30%</td><td>Contribution des hauts revenus via consommation</td></tr>
+        <tr class="neg"><td>Produits importés par avion (Amazon, Shein…)</td><td>20%</td><td>35 – 45%</td><td>Pénaliser l'import low-cost destructeur</td></tr>
+        <tr class="neg"><td>Cannabis (légalisé + taxé)</td><td>—</td><td>40%</td><td>Légaliser pour taxer et contrôler</td></tr>
+      </tbody>
+    </table>
+    <div class="note or">TVA nette modulée : <strong>+25 Md€/an</strong> (hausses sur vices et luxe − baisses sur l'essentiel). <span class="source-note">Source : calculs programme Vert Canard</span></div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE 5 : SANTÉ -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="sante">
+
+  <div class="ch"><span class="icon">🏥</span><h2>Santé — Revalorisation et accès aux soins</h2></div>
+  <div class="lead">La France compte 237 200 médecins actifs, 565 000 infirmiers, 425 000 aides-soignants — et pourtant 6 millions de Français n'ont pas de médecin traitant. Le problème n'est pas que financier : c'est un problème d'attractivité, de désertification, et d'organisation.</div>
+
+  <div class="note or"><strong>Contexte 2025 :</strong> 6 millions de Français sans médecin traitant. 15 000 médecins manquants estimés. L'ONDAM (objectif de dépenses de santé) a augmenté de <strong>+64 Md€ (+32%)</strong> entre 2019 et 2025, sans résoudre les déserts médicaux. Le Ségur de la santé (2020) a déjà coûté +13 Md€ pérennes/an. <span class="source-note">Source : DREES janv. 2025, PLFSS 2025</span></div>
+
+  <div class="ch2">Ce que Vert Canard propose — et ce que ça coûte</div>
+  <div class="g2">
+    <div class="card">
+      <div class="ch3">État des salaires actuels vs cible</div>
+      <table>
+        <thead><tr><th>Profession</th><th class="r">Salaire net actuel</th><th>Vs OCDE</th></tr></thead>
+        <tbody>
+          <tr><td>Praticien hospitalier débutant</td><td class="r">~3 500 €/mois</td><td><span class="tag r">−15 à −25%</span></td></tr>
+          <tr><td>Infirmier(ère) hospitalier(ère)</td><td class="r">2 100–2 800 €/mois</td><td><span class="tag r">Sous la moyenne EU</span></td></tr>
+          <tr><td>Aide-soignant(e)</td><td class="r">1 700–2 100 €/mois</td><td><span class="tag r">Très bas</span></td></tr>
+          <tr><td>Médecin en désert médical (libéral)</td><td class="r">3 000–5 000 €/mois</td><td><span class="tag r">Peu attractif</span></td></tr>
+        </tbody>
+      </table>
+      <div class="source-note">Source : DREES 2025</div>
+    </div>
+    <div class="card vert">
+      <div class="ch3">Mesures Vert Canard — revalorisation ciblée</div>
+      <table>
+        <thead><tr><th>Mesure</th><th class="r">Coût annuel</th></tr></thead>
+        <tbody>
+          <tr class="pos"><td>Revalorisation praticiens hospitaliers débutants (+500 €/mois)</td><td class="r">~0,8 Md€</td></tr>
+          <tr class="pos"><td>Revalorisation infirmiers salariés (+300 €/mois)</td><td class="r">~2,0 Md€</td></tr>
+          <tr class="pos"><td>Revalorisation aides-soignants (+250 €/mois)</td><td class="r">~1,3 Md€</td></tr>
+          <tr><td>Exonération flat tax 5 ans (déserts médicaux) + rente installation 30 k€</td><td class="r">~0,6 Md€</td></tr>
+          <tr><td>Création 3 000 postes médecins salariés centres de santé publics</td><td class="r">~0,5 Md€</td></tr>
+          <tr><td>Doublement numerus apertus médecine (formation sur 10 ans)</td><td class="r">~0,4 Md€/an</td></tr>
+          <tr class="total"><td>Total revalorisation santé</td><td class="r"><strong>~5,6 Md€/an</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="ch2">Le financement — la taxe santé comportementale</div>
+  <div class="card bleu">
+    <table>
+      <thead><tr><th>Source</th><th class="r">Recette estimée</th><th>Logique</th></tr></thead>
+      <tbody>
+        <tr class="pos"><td>Surtaxe TVA alcool / tabac (+10–20 pts)</td><td class="r">~3,5 Md€</td><td>Ceux qui abîment leur santé contribuent au système</td></tr>
+        <tr class="pos"><td>Surtaxe TVA malbouffe industrielle (sodas, ultra-transformés)</td><td class="r">~1,5 Md€</td><td>Signal prix + financement prévention</td></tr>
+        <tr class="pos"><td>Taxe kérosène jets privés (0 taxe aujourd'hui)</td><td class="r">~0,8 Md€</td><td>Scandale fiscal — alignement sur les autres carburants</td></tr>
+        <tr class="total"><td>Total recettes fléchées santé</td><td class="r"><strong>~5,8 Md€</strong></td><td>Couvre quasi-intégralement la revalorisation</td></tr>
+      </tbody>
+    </table>
+    <div class="note g">La revalorisation santé est <strong>quasi auto-financée</strong> par les taxes comportementales. Message politique puissant : ceux qui coûtent au système via leurs comportements y contribuent davantage.</div>
+  </div>
+
+  <div class="ch2">Pain points — ce que ça change pour les Français</div>
+  <div class="g3">
+    <div class="card">
+      <div class="ch3">Pour les patients</div>
+      <ul style="font-size:.88rem;line-height:2;padding-left:1.2rem">
+        <li>Médecin traitant accessible dans un délai raisonnable</li>
+        <li>Centres de santé publics dans les déserts médicaux</li>
+        <li>Santé gratuite maintenue et renforcée</li>
+        <li>Prévention financée via taxes comportementales</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="ch3">Pour les soignants</div>
+      <ul style="font-size:.88rem;line-height:2;padding-left:1.2rem">
+        <li>Revalorisation salariale significative dès an 1</li>
+        <li>Exonération fiscale 5 ans en zone sous-dotée</li>
+        <li>Secrétariat médical mutualisé pris en charge</li>
+        <li>Statut fonctionnaire possible pour maisons de santé</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="ch3">Pour le système</div>
+      <ul style="font-size:.88rem;line-height:2;padding-left:1.2rem">
+        <li>Doublement du numerus apertus médecine (10 ans)</li>
+        <li>Financement dédié via TVA comportementale</li>
+        <li>Réduction du déficit de la branche maladie (−13,4 Md€)</li>
+        <li>Investissement dans la prévention (&lt;5 Md€ aujourd'hui)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note or"><strong>Bilan santé :</strong> Coût brut −5,6 Md€/an · Financement dédié +5,8 Md€ · <strong>Coût net ≈ 0</strong> · La revalorisation est auto-financée.</div>
+
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE 6 : ÉDUCATION -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="education">
+
+  <div class="ch"><span class="icon">📚</span><h2>Éducation — Revalorisation et réduction des classes</h2></div>
+  <div class="lead">880 000 enseignants, dont les débutants gagnent 2 100 €/mois — 17 ans pour dépasser 2 400 €. La France est encore 15% sous la moyenne OCDE en milieu de carrière, malgré les revalorisations 2023–2024. Le métier perd ses meilleurs candidats. 4 000 postes ont été supprimés à la rentrée 2025.</div>
+  <div class="note r"><strong>Source :</strong> ~880 000 enseignants ETP. Salaire moyen net 2025 : 2 920 €/mois. Débutant : 2 100 €/mois. France à −15% de la moyenne OCDE en milieu de carrière. <span class="source-note">Source : DREES 2025, PLF 2025</span></div>
+
+  <div class="ch2">Ce que Vert Canard propose</div>
+  <div class="g2">
+    <div class="card rouge">
+      <div class="ch3">Le problème réel — attractivité et conditions</div>
+      <table>
+        <thead><tr><th>Indicateur</th><th>Situation 2025</th><th>Cible</th></tr></thead>
+        <tbody>
+          <tr class="neg"><td>Salaire débutant net</td><td>2 100 €/mois</td><td>2 600 €/mois (+500 €)</td></tr>
+          <tr><td>Salaire milieu de carrière net</td><td>2 920 €/mois</td><td>3 400 €/mois (+480 €)</td></tr>
+          <tr class="neg"><td>Taille moyenne classe primaire</td><td>22–25 élèves</td><td>18 élèves max</td></tr>
+          <tr class="neg"><td>Taille moyenne classe collège</td><td>25–28 élèves</td><td>22 élèves max</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card vert">
+      <div class="ch3">Mesures et chiffrage</div>
+      <table>
+        <thead><tr><th>Mesure</th><th class="r">Coût annuel</th><th>Horizon</th></tr></thead>
+        <tbody>
+          <tr class="pos"><td>Revalorisation salariale universelle +400 €/mois net</td><td class="r">~4,2 Md€</td><td>An 1</td></tr>
+          <tr class="pos"><td>Prime supplémentaire REP/REP+ (+300 €/mois)</td><td class="r">~0,4 Md€</td><td>An 1</td></tr>
+          <tr><td>Réduction effectifs par classe (60 000 recrutements sur 5 ans)</td><td class="r">~3,6 Md€/an</td><td>5 ans</td></tr>
+          <tr><td>Secrétariat scolaire numérique</td><td class="r">~0,3 Md€</td><td>An 2</td></tr>
+          <tr><td>Formation continue obligatoire (10 jours/an rémunérés)</td><td class="r">~0,5 Md€</td><td>An 2</td></tr>
+          <tr><td>Sport & culture quotidiens (coordinateurs, équipements)</td><td class="r">~0,6 Md€</td><td>An 3</td></tr>
+          <tr class="total"><td>Total éducation — régime de croisière</td><td class="r"><strong>~9,6 Md€/an</strong></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="ch2">Autres mesures clés</div>
+  <div class="g2">
+    <div class="card">
+      <div class="ch3">Principes fondateurs</div>
+      <ul style="font-size:.88rem;line-height:2;padding-left:1.2rem">
+        <li><strong>Gratuité totale</strong> — y compris les études supérieures</li>
+        <li><strong>Bonus embauche premier emploi</strong> pour les filières pro et alternance</li>
+        <li><strong>Garantie de neutralité</strong> dans l'enseignement supérieur</li>
+        <li><strong>Aide aux devoirs encadrée</strong> — égalité des chances réelle</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="ch3">Phasage budgétaire — 5 ans</div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-badge">An 1</div><div class="tl-content">Revalorisation salariale universelle + prime REP : +4,6 Md€</div></div>
+        <div class="tl-item"><div class="tl-badge">An 2</div><div class="tl-content">+ 12 000 recrutements + numérisation admin : +5,8 Md€</div></div>
+        <div class="tl-item"><div class="tl-badge">An 3</div><div class="tl-content">+ 24 000 recrutements + sport/culture : +7,2 Md€</div></div>
+        <div class="tl-item"><div class="tl-badge">An 5</div><div class="tl-content">Régime de croisière — 18 élèves/classe primaire : +9,6 Md€</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="note or"><strong>Bilan éducation :</strong> Coût net −9,6 Md€/an · Financé par réallocation budget Éducation nationale existant + excédent flat tax · <strong>Coût net ≈ −7 Md€/an après réallocations.</strong></div>
+
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE 7 : ÉCOLOGIE -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="ecologie">
+
+  <div class="ch"><span class="icon">🌿</span><h2>Écologie — Dirigisme assumé</h2></div>
+  <div class="lead">La transition écologique n'est pas présentée comme une option ou une incitation douce. C'est une politique d'État assumée : nucléaire massif, ferroviaire doublé, isolation obligatoire, agriculture en transition — avec le financement dédié pour chaque mesure.</div>
+
+  <div class="ch2">① Nucléaire — Programme EPR2 et souveraineté énergétique</div>
+  <div class="note or"><strong>Mise à jour déc. 2025 :</strong> EDF a confirmé un devis de <strong>72,8 Md€</strong> (valeur 2020) pour 6 réacteurs EPR2 sur Penly, Gravelines et Bugey. Premier béton prévu mars 2029 à Penly, 1ère mise en service 2038. <span class="source-note">Source : SFEN déc. 2025, EDF</span></div>
+  <div class="kpis">
+    <div class="kpi teal"><div class="kpi-label">Coût total 6 EPR2</div><div class="kpi-val">72,8 Md€</div><div class="kpi-sub">Valeur 2020, hors frais de financement</div></div>
+    <div class="kpi"><div class="kpi-label">Part État (prêt bonifié)</div><div class="kpi-val">≥36 Md€</div><div class="kpi-sub">≥50% du coût, taux zéro garanti</div></div>
+    <div class="kpi vert"><div class="kpi-label">Emplois directs générés</div><div class="kpi-val">+100 000</div><div class="kpi-sub">Construction + exploitation</div></div>
+    <div class="kpi bleu2"><div class="kpi-label">Économie énergie à 2040</div><div class="kpi-val">15–30 Md€/an</div><div class="kpi-sub">Fin dépendance fossile importée</div></div>
+  </div>
+  <div class="card teal">
+    <table>
+      <thead><tr><th>Période</th><th class="r">Décaissement annuel État</th><th>Nature</th></tr></thead>
+      <tbody>
+        <tr><td>2026–2029 (préparation)</td><td class="r">~1,5–2 Md€/an</td><td>Études, premiers marchés</td></tr>
+        <tr><td>2029–2034 (construction intensive)</td><td class="r">~4–5 Md€/an</td><td>Phase de chantier lourde</td></tr>
+        <tr><td>2034–2040 (finition)</td><td class="r">~2–3 Md€/an</td><td>Finalisation 6 réacteurs</td></tr>
+        <tr class="total"><td>Total décaissement État estimé</td><td class="r">~40–45 Md€</td><td>Prêt remboursé par revenus EDF sur 40 ans (CfD &lt;100€/MWh)</td></tr>
+      </tbody>
+    </table>
+    <div class="note g"><strong>Important :</strong> le prêt d'État est <em>remboursé</em> par EDF. Ce n'est pas une subvention perdue — c'est un investissement qui génère des retours. Le coût <em>net</em> pour l'État à long terme est proche de zéro. L'électricité nucléaire émet 4–12 gCO2/kWh vs 400–900 pour le gaz.</div>
+  </div>
+
+  <div class="ch2">② Ferroviaire — Doublement de l'investissement</div>
+  <div class="note or"><strong>Contexte :</strong> La France a annoncé un plan de 100 Md€ d'investissement ferroviaire à horizon 2040. SNCF Réseau investit 3,3 Md€/an en régénération en 2025. Vert Canard amplifie et accélère. <span class="source-note">Source : SNCF Réseau, Sénat PLF 2025–2026</span></div>
+  <div class="g2">
+    <div class="card">
+      <table>
+        <thead><tr><th>Poste</th><th class="r">Enveloppe</th><th>Horizon</th></tr></thead>
+        <tbody>
+          <tr class="pos"><td>Régénération réseau existant (accélération)</td><td class="r">5 Md€/an</td><td>Immédiat</td></tr>
+          <tr><td>Modernisation signalisation ERTMS</td><td class="r">1,5 Md€/an</td><td>2026–2035</td></tr>
+          <tr><td>Réouverture lignes régionales abandonnées</td><td class="r">2 Md€/an</td><td>2027–2040</td></tr>
+          <tr><td>Nouvelles liaisons intercités (POLT, Clermont…)</td><td class="r">1,5 Md€/an</td><td>2028–2038</td></tr>
+          <tr><td>Fret ferroviaire (doublement part modale)</td><td class="r">1 Md€/an</td><td>2026–2035</td></tr>
+          <tr><td>Nœuds ferroviaires urbains</td><td class="r">1 Md€/an</td><td>2027–2037</td></tr>
+          <tr class="total"><td>Total programme ferroviaire</td><td class="r">12 Md€/an</td><td></td></tr>
+          <tr class="neg"><td>Surcoût net pour l'État vs aujourd'hui</td><td class="r"><strong>~4 Md€/an</strong></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card teal">
+      <div class="ch3">Financement dédié — taxes transport polluant</div>
+      <table>
+        <thead><tr><th>Source</th><th class="r">Recette</th></tr></thead>
+        <tbody>
+          <tr class="pos"><td>Taxe kérosène vols intérieurs (actuellement 0)</td><td class="r">~1,5 Md€</td></tr>
+          <tr class="pos"><td>Taxe km transporteurs routiers (vignette type All.)</td><td class="r">~1,5 Md€</td></tr>
+          <tr class="pos"><td>Hausse TVA imports avion (Amazon, Shein +15 pts)</td><td class="r">~0,8 Md€</td></tr>
+          <tr class="pos"><td>Dividende SNCF réinvesti</td><td class="r">~0,5 Md€</td></tr>
+          <tr class="total"><td>Total recettes transport fléchées</td><td class="r"><strong>~4,3 Md€</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="note g">Le programme ferroviaire est intégralement auto-financé par la taxation des transports polluants concurrents. Cohérence écologique totale.</div>
+    </div>
+  </div>
+  <div class="card bleu">
+    <div class="ch3">Mesure phare — Suppression des vols intérieurs &lt;4h de train</div>
+    <table>
+      <thead><tr><th>Liaison</th><th>Durée train</th><th>Action</th><th>Impact CO2</th></tr></thead>
+      <tbody>
+        <tr class="neg"><td>Paris–Bordeaux</td><td>2h10 TGV</td><td><span class="tag r">Vols supprimés</span></td><td>−250 kg CO2/aller</td></tr>
+        <tr class="neg"><td>Paris–Lyon</td><td>2h TGV</td><td><span class="tag r">Vols supprimés</span></td><td>−220 kg CO2/aller</td></tr>
+        <tr class="neg"><td>Paris–Marseille</td><td>3h15 TGV</td><td><span class="tag r">Vols supprimés</span></td><td>−310 kg CO2/aller</td></tr>
+        <tr class="warn"><td>Paris–Toulouse</td><td>4h10 (actuel → 3h30)</td><td><span class="tag o">Investissement ligne d'abord</span></td><td>À venir</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ch2">③ Isolation des bâtiments — Remplacement de MaPrimeRénov'</div>
+  <div class="note or"><strong>Contexte 2025 :</strong> MaPrimeRénov' drastiquement réduite (budget coupé de 1,4 Md€, suspendue pour fraude en juin 2025). 37 millions de logements en France, dont <strong>7,2 millions classés F ou G</strong> (passoires thermiques). Coût moyen d'une rénovation globale : 25 000–60 000 €/logement. <span class="source-note">Source : ADEME 2025, CGE 2025</span></div>
+  <div class="g2">
+    <div class="card">
+      <div class="ch3">Pourquoi MaPrimeRénov' a échoué</div>
+      <ul style="font-size:.88rem;line-height:2;padding-left:1.2rem">
+        <li>Fraudes massives des artisans et intermédiaires</li>
+        <li>Travaux partiels sans résultat énergétique réel</li>
+        <li>Exclut les ménages modestes (reste à charge trop élevé)</li>
+        <li>Contrôle post-travaux quasi inexistant</li>
+      </ul>
+    </div>
+    <div class="card vert">
+      <div class="ch3">Dispositif Vert Canard — "Réno Totale Publique"</div>
+      <ul style="font-size:.88rem;line-height:2;padding-left:1.2rem">
+        <li>Rénovation globale obligatoire pour aide maximale</li>
+        <li>Label entreprise publique "RénoFrance" — agrément + prix plafonnés</li>
+        <li>Contrôle post-travaux systématique</li>
+        <li>Financement 100% pour les ménages modestes</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch3">Financement — auto-équilibre par taxes et retours</div>
+    <table>
+      <thead><tr><th>Ligne</th><th class="r">Montant</th></tr></thead>
+      <tbody>
+        <tr class="neg"><td>Coût brut programme (500 000 rénovations/an)</td><td class="r">−14 Md€/an</td></tr>
+        <tr class="pos"><td>Taxes dédiées (kérosène, vignette, TVA imports avion)</td><td class="r">+7,5 Md€/an</td></tr>
+        <tr class="pos"><td>Retours fiscaux (TVA travaux + IR travail + IS + économies énergie)</td><td class="r">+6,5 Md€/an</td></tr>
+        <tr class="total"><td><strong>Coût net pour le budget État</strong></td><td class="r"><strong>≈ 0 Md€/an</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ch2">④ Agriculture en transition</div>
+  <div class="card vert">
+    <table>
+      <thead><tr><th>Mesure</th><th class="r">Coût annuel</th><th>Financement</th></tr></thead>
+      <tbody>
+        <tr><td>Aide à la transition bio (via bons RU alimentation)</td><td class="r">~1,5 Md€</td><td>Budget RU (déjà inclus)</td></tr>
+        <tr><td>Subventions directes conversion bio</td><td class="r">~1,16 Md€ net</td><td>Réorientation PAC + taxe pesticides 0,5 Md€</td></tr>
+        <tr><td>Consultation directe des exploitants (plateforme numérique)</td><td class="r">~0,05 Md€</td><td>Budget État</td></tr>
+        <tr class="total"><td>Total agriculture bio</td><td class="r">−1,16 Md€ net</td><td></td></tr>
+      </tbody>
+    </table>
+    <div class="note b"><strong>Note sur les manifestations agricoles :</strong> Les blocages ne peuvent pas permettre à une minorité de grands exploitants céréaliers de bloquer des réformes bénéfiques à la majorité de la paysannerie. La consultation numérique directe des 389 000 exploitants prime sur les syndicats les mieux dotés.</div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE 8 : JUSTICE -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="justice">
+
+  <div class="ch"><span class="icon">⚖️</span><h2>Justice — Investissement régalien</h2></div>
+  <div class="lead">La Justice est le parent pauvre des finances publiques : 12,5 Md€ soit 1,5% des dépenses de l'État. La France compte 11 juges pour 100 000 habitants contre une moyenne européenne de 21. Les prisons sont saturées à 130% de capacité. Ce n'est pas une option politique — c'est un défaut d'État de droit.</div>
+  <div class="note r"><strong>Source :</strong> CEPEJ (Commission européenne pour l'efficacité de la justice) — Rapport 2024. PLF 2025 pour les budgets.</div>
+
+  <div class="ch2">Ce que Vert Canard propose</div>
+  <div class="g2">
+    <div class="card rouge">
+      <div class="ch3">Investissements pénitentiaires</div>
+      <table>
+        <thead><tr><th>Poste</th><th class="r">Montant</th><th>Détail</th></tr></thead>
+        <tbody>
+          <tr class="neg"><td>Construction 15 000 nouvelles places de prison</td><td class="r">1,5 Md€ (one-shot)</td><td>~100 000 €/place, 5 ans de travaux</td></tr>
+          <tr class="neg"><td>Coût de fonctionnement permanent</td><td class="r">+0,5 Md€/an</td><td>35 000 €/détenu/an × 15 000 places</td></tr>
+          <tr><td>Réhabilitation établissements existants</td><td class="r">0,8 Md€ (one-shot)</td><td>Réhabilitation sur 3 ans</td></tr>
+          <tr class="total"><td>One-shot total construction + réhab.</td><td class="r">2,3 Md€</td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="note o"><strong>Le travail en prison :</strong> Obligation de travail pour les détenus valides — rémunérés au SMIC, contribution à leur propre coût. Gain estimé : 150–250 M€/an. Objectif : dignité + préparation à la sortie.</div>
+    </div>
+    <div class="card">
+      <div class="ch3">Magistrats et fonctionnement</div>
+      <table>
+        <thead><tr><th>Mesure</th><th class="r">Coût annuel</th></tr></thead>
+        <tbody>
+          <tr class="pos"><td>Recrutement 3 000 magistrats supplémentaires</td><td class="r">~0,35 Md€</td></tr>
+          <tr class="pos"><td>Greffiers et personnels judiciaires (+5 000)</td><td class="r">~0,15 Md€</td></tr>
+          <tr><td>Pôle anti-corruption indépendant (renforcement PNF)</td><td class="r">~0,05 Md€</td></tr>
+          <tr class="total"><td>Total magistrature + greffe</td><td class="r">~0,55 Md€/an</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="ch2">Mesures pénales</div>
+  <div class="card bleu">
+    <table>
+      <thead><tr><th>Mesure</th><th>Statut / Faisabilité</th></tr></thead>
+      <tbody>
+        <tr><td>Peines planchers pour délits récidivistes du quotidien</td><td><span class="tag o">Existaient 2007–2014 — efficacité débattue</span></td></tr>
+        <tr><td>Vraie perpétuité pour les crimes les plus graves</td><td><span class="tag o">Possible — incompressible à affiner</span></td></tr>
+        <tr><td>Référendum populaire sur la peine de mort</td><td><span class="tag r">Bloqué par CEDH — nécessite renégociation</span></td></tr>
+        <tr><td>Conseil constitutionnel — membres tournants (avocats, juges, ex-élus)</td><td><span class="tag g">Révision constitutionnelle — ambitieux mais faisable</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ch2">La légalisation du cannabis — une recette qui finance la justice</div>
+  <div class="card vert">
+    <p style="font-size:.88rem;margin-bottom:.8rem;line-height:1.7">La légalisation du cannabis avec une TVA à 40% est le seul levier justice qui <em>génère</em> des recettes tout en libérant de la capacité carcérale (les détenus pour usage simple).</p>
+    <div class="note g"><strong>Gain estimé : +1,5 Md€/an</strong> (TVA cannabis + économies de poursuite). Référence : modèle Canada post-2018, modèle Colorado (1 Md$ de recettes fiscales depuis 2014).</div>
+  </div>
+
+  <div class="total-box">
+    <h3>Bilan Justice</h3>
+    <table>
+      <thead><tr><th>Ligne</th><th class="r">Impact annuel</th><th class="r">One-shot</th></tr></thead>
+      <tbody>
+        <tr class="neg"><td>Nouvelles prisons (fonctionnement)</td><td class="r">−0,5 Md€/an</td><td class="r">−2,3 Md€</td></tr>
+        <tr class="neg"><td>Magistrats + personnels</td><td class="r">−0,55 Md€/an</td><td class="r">—</td></tr>
+        <tr class="pos"><td>Cannabis légalisé (TVA 40%)</td><td class="r">+1,5 Md€/an</td><td class="r">—</td></tr>
+        <tr class="pos"><td>Travail en prison</td><td class="r">+0,2 Md€/an</td><td class="r">—</td></tr>
+        <tr class="total"><td><strong>Solde Justice</strong></td><td class="r"><strong>+0,65 Md€/an excédent</strong></td><td class="r">−2,3 Md€</td></tr>
+      </tbody>
+    </table>
+    <div class="note g" style="margin-top:.8rem">Le volet Justice est <strong>excédentaire</strong> une fois les investissements one-shot absorbés, grâce à la légalisation du cannabis.</div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE 9 : INSTITUTIONS -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="institutions">
+
+  <div class="ch"><span class="icon">🏛️</span><h2>Institutions — Simplifier, responsabiliser, démocratiser</h2></div>
+  <div class="lead">Moins d'agences, moins de ministères, moins de cumuls — mais des institutions plus fortes, plus légitimes, plus proches des citoyens. L'ambition est de rendre la démocratie plus directe et le gouvernement plus lisible.</div>
+
+  <div class="ch2">Réforme institutionnelle</div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Mesure</th><th>Statut</th></tr></thead>
+      <tbody>
+        <tr><td>Octennat unique — plus de politique de fin de mandat</td><td><span class="tag o">Risque démocratique à encadrer par des mécanismes de contrôle renforcés</span></td></tr>
+        <tr class="pos"><td>2 équipes de ministres sur 4 ans — renouvellement à mi-mandat</td><td><span class="tag g">Innovant et défendable</span></td></tr>
+        <tr class="pos"><td>Réduction drastique des ministères (10 max)</td><td><span class="tag g">Cohérent avec simplification</span></td></tr>
+        <tr class="pos"><td>Interdiction cumul des mandats — obligation de présence</td><td><span class="tag g">Déjà partiellement en vigueur — à renforcer</span></td></tr>
+        <tr class="warn"><td>Salaire des élus aligné sur le salaire médian français (~1 900 €)</td><td><span class="tag o">Symbolique fort — risque d'attirer uniquement des rentiers</span></td></tr>
+        <tr class="pos"><td>Vote obligatoire + vote blanc contraignant</td><td><span class="tag g">Légitimité démocratique renforcée</span></td></tr>
+        <tr class="pos"><td>Référendum obligatoire sur les grandes lois (à la demande du Parlement)</td><td><span class="tag g">Extension article 11 — constitutionnel</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ch2">Suppression des agences et conseils redondants</div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Cible</th><th>Doublon identifié</th><th class="r">Économie estimée</th></tr></thead>
+      <tbody>
+        <tr class="pos"><td>CESE (Conseil Économique, Social et Environnemental)</td><td>Doublon Parlement + HCC + HCFP</td><td class="r">~0,05 Md€/an</td></tr>
+        <tr class="pos"><td>Fusion des OPCO de formation professionnelle</td><td>11 OPCO → 3–4 max</td><td class="r">~0,3 Md€/an</td></tr>
+        <tr class="pos"><td>Réduction agences à double emploi avec ministères</td><td>Intégration dans directions générales</td><td class="r">~0,5 Md€/an</td></tr>
+        <tr class="pos"><td>Rationalisation des comités consultatifs (600+ comités)</td><td>Suppression comités sans décision réelle</td><td class="r">~0,1 Md€/an</td></tr>
+        <tr class="total"><td>Total économies agences / redondances</td><td></td><td class="r"><strong>~0,97 Md€/an</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="note o">La fourchette de "5–10 Md€" parfois citée est optimiste. La réalité des économies réalistes sur les agences est ~1 Md€/an — significatif mais pas transformateur. La vraie économie vient des grands postes. <span class="source-note">Source : analyse programme Vert Canard</span></div>
+  </div>
+
+  <div class="ch2">Inspection Nationale de la Police (INP) — Remplacer l'IGPN</div>
+  <div class="card bleu">
+    <p style="font-size:.88rem;margin-bottom:.8rem;line-height:1.7">Créer une Autorité Administrative Indépendante remplaçant l'IGPN — avec pouvoir d'auto-saisine, transmission directe au parquet, et conseil de discipline indépendant.</p>
+    <div class="note or"><strong>Coût annuel : ~50 M€</strong> · One-shot : ~5 M€ · Signal politique fort sur la transparence et la déontologie des forces de l'ordre.</div>
+  </div>
+
+  <div class="total-box">
+    <h3>Bilan Institutions</h3>
+    <table>
+      <thead><tr><th>Ligne</th><th class="r">Impact</th></tr></thead>
+      <tbody>
+        <tr class="pos"><td>Économie salaires élus + retraites parlementaires</td><td class="r">+0,088 Md€/an</td></tr>
+        <tr class="neg"><td>Surcoût CC réformé + référendums + INP</td><td class="r">−0,05 à −0,06 Md€/an</td></tr>
+        <tr class="pos"><td>Suppression agences / doublons</td><td class="r">+0,97 Md€/an</td></tr>
+        <tr class="total"><td><strong>Impact net institutions</strong></td><td class="r"><strong>≈ +1 Md€/an</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="note g" style="margin-top:.8rem">Le volet institutions est le seul qui soit légèrement <strong>excédentaire</strong> (+1 Md€/an). Son intérêt est surtout symbolique et de cohérence : montrer que l'État commence par se réformer lui-même.</div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE 10 : BILAN -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="bilan">
+
+  <div class="ch"><span class="icon">📊</span><h2>Bilan économique — La France de Vert Canard</h2></div>
+  <div class="lead">En régime de croisière — c'est-à-dire une fois la transition retraites absorbée et le programme pleinement déployé — le programme affiche un excédent budgétaire d'environ +59 Md€/an. Voici comment on y arrive.</div>
+
+  <div class="ch2">Tableau de financement — Recettes vs Besoins</div>
+  <div class="g2">
+    <div class="card rouge">
+      <div class="ch3">Besoins — Dépenses</div>
+      <table>
+        <thead><tr><th>Poste</th><th class="r">Montant</th></tr></thead>
+        <tbody>
+          <tr><td>RU adultes (52M × 950€ × 12)</td><td class="r">593 Md€</td></tr>
+          <tr><td>RU enfants (15,6M × 475€ × 12)</td><td class="r">89 Md€</td></tr>
+          <tr><td>Investissements ruraux & numérique</td><td class="r">20 Md€</td></tr>
+          <tr class="total"><td>Total besoins bruts</td><td class="r">702 Md€</td></tr>
+          <tr class="pos"><td>— Économies aides supprimées</td><td class="r">−106 Md€</td></tr>
+          <tr class="pos"><td>— Effets induits (TVA conso + coûts sociaux évités)</td><td class="r">−45 Md€</td></tr>
+          <tr class="total"><td><strong>Besoin net à financer</strong></td><td class="r"><strong>551 Md€</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card vert">
+      <div class="ch3">Recettes — Sources de financement</div>
+      <table>
+        <thead><tr><th>Source</th><th class="r">Montant</th></tr></thead>
+        <tbody>
+          <tr><td>Flat tax 28% — assiette large</td><td class="r">428 Md€</td></tr>
+          <tr><td>Suppression niches fiscales (60% des ~100 Md€)</td><td class="r">60 Md€</td></tr>
+          <tr><td>Voie D — patrimoine, successions renforcées</td><td class="r">70 Md€</td></tr>
+          <tr><td>TVA modulée nette (hausses − baisses)</td><td class="r">25 Md€</td></tr>
+          <tr><td>Taxes environnementales nouvelles</td><td class="r">18 Md€</td></tr>
+          <tr><td>Simplification + lutte fraude (DGFiP IA)</td><td class="r">20 Md€</td></tr>
+          <tr class="total"><td><strong>Total recettes</strong></td><td class="r"><strong>621 Md€</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="ch2">Impact de chaque volet sur l'excédent de croisière</div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Volet</th><th class="r">Coût annuel net</th><th class="r">One-shot</th><th>Financement dédié</th><th>Bilan</th></tr></thead>
+      <tbody>
+        <tr class="pos"><td><strong>Excédent initial</strong> (flat tax + niches + patrimoine)</td><td class="r">+70,0 Md€/an</td><td class="r">—</td><td>—</td><td><span class="tag g">Base</span></td></tr>
+        <tr class="neg"><td>Santé (revalorisation personnels)</td><td class="r">−0,2 Md€/an</td><td class="r">—</td><td>Taxe santé TVA +5,8 Md€</td><td><span class="tag g">≈ neutre</span></td></tr>
+        <tr class="neg"><td>Éducation (revalorisation + recrutements)</td><td class="r">−7,0 Md€/an</td><td class="r">—</td><td>Réalloc. budget EN + flat tax</td><td><span class="tag o">−7 Md€ net</span></td></tr>
+        <tr class="neg"><td>Nucléaire EPR2 (part État)</td><td class="r">−0,5 Md€/an</td><td class="r">—</td><td>Prêt remboursé par EDF (CfD 40 ans)</td><td><span class="tag g">Remboursé LT</span></td></tr>
+        <tr class="neg"><td>Ferroviaire (surcoût État)</td><td class="r">−0,2 Md€/an</td><td class="r">—</td><td>Taxe kérosène + vignette +4,3 Md€</td><td><span class="tag g">≈ neutre</span></td></tr>
+        <tr class="pos"><td>Justice (prisons + magistrats + cannabis)</td><td class="r">+0,7 Md€/an</td><td class="r">−2,5 Md€</td><td>Cannabis +1,5 Md€ + travail +0,2 Md€</td><td><span class="tag g">Excédentaire</span></td></tr>
+        <tr><td>Isolation bâtiments "Réno Totale Publique"</td><td class="r">≈ 0 Md€/an</td><td class="r">—</td><td>Taxes dédiées +7,5 Md€ + retours +6,5 Md€</td><td><span class="tag g">Auto-financé</span></td></tr>
+        <tr class="neg"><td>Agriculture bio (transition agroécologique)</td><td class="r">−1,16 Md€/an</td><td class="r">—</td><td>Réorientation PAC + taxe pesticides</td><td><span class="tag o">−1,16 Md€</span></td></tr>
+        <tr class="neg"><td>Investissement rural (numérique + mobilité)</td><td class="r">−3,2 Md€/an</td><td class="r">—</td><td>Excédent de croisière</td><td><span class="tag o">−3,2 Md€</span></td></tr>
+        <tr class="pos"><td>Institutions (élus + agences + INP)</td><td class="r">+1,0 Md€/an</td><td class="r">—</td><td>Économies internes</td><td><span class="tag g">Excédentaire</span></td></tr>
+        <tr class="total"><td><strong>Excédent final en régime de croisière</strong></td><td class="r"><strong>+59,39 Md€/an</strong></td><td class="r">~2,5 Md€</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <div class="source-note">Source : Chiffrages Vert Canard sessions 1 & 2 (v3)</div>
+  </div>
+
+  <div class="bilan-box">
+    <h2>Bilan final — La France de Vert Canard</h2>
+    <p>En régime de croisière (horizon 25–30 ans), le programme affiche un excédent budgétaire net de <strong style="color:var(--or2)">+59 Md€/an</strong>. La transition sera difficile — un surcoût de 80–120 Md€/an les 5 premières années — mais la trajectoire est maîtrisée et communiquée.</p>
+    <div class="bilan-kpis">
+      <div class="bk">
+        <div class="bk-label">Excédent croisière</div>
+        <div class="bk-val pos">+59 Md€/an</div>
+        <div class="bk-sub">Après tous les volets chiffrés</div>
+      </div>
+      <div class="bk">
+        <div class="bk-label">Surcoût transition (an 1–5)</div>
+        <div class="bk-val neg">80–120 Md€/an</div>
+        <div class="bk-sub">Double paiement retraites + RU</div>
+      </div>
+      <div class="bk">
+        <div class="bk-label">One-shots totaux</div>
+        <div class="bk-val" style="color:var(--or2)">~2,5 Md€</div>
+        <div class="bk-sub">Prisons + réhabilitation</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card vert">
+      <div class="ch3">Ce qui change pour les Français</div>
+      <ul style="font-size:.88rem;line-height:2;padding-left:1.2rem">
+        <li><strong>Revenu universel garanti</strong> 950 €/mois — personne en dessous du minimum vital</li>
+        <li><strong>Santé gratuite</strong> et accès renforcé — fin des déserts médicaux</li>
+        <li><strong>Éducation gratuite</strong> de qualité — classes réduites, enseignants revalorisés</li>
+        <li><strong>Énergie moins chère</strong> à horizon 2038 (nucléaire + isolation)</li>
+        <li><strong>Transports décarbonés</strong> — réseau ferroviaire doublé</li>
+        <li><strong>Justice effective</strong> — prisons dignes, magistrats en nombre</li>
+        <li><strong>Démocratie plus directe</strong> — vote obligatoire, référendums facilités</li>
+      </ul>
+    </div>
+    <div class="card rouge">
+      <div class="ch3">Les efforts demandés</div>
+      <ul style="font-size:.88rem;line-height:2;padding-left:1.2rem">
+        <li><strong>Flat tax à assiette large</strong> — les niches fiscales ferment, tout le monde paie</li>
+        <li><strong>Retraites</strong> — les moins de 45 ans basculent progressivement vers le RU</li>
+        <li><strong>Consommation orientée</strong> — la malbouffe, le tabac, les imports low-cost taxés plus lourd</li>
+        <li><strong>Patrimoine davantage contributif</strong> — holdings, plus-values latentes, successions</li>
+        <li><strong>Transition énergétique contrainte</strong> — vols intérieurs supprimés, diesel taxé</li>
+        <li><strong>Une génération de transition difficile</strong> — déficit de 10–50 Md€/an pendant 5–10 ans</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note or"><strong>Question ouverte — la position vis-à-vis de l'UE.</strong> Une grande partie du volet protectionniste (TVA majorée sur imports avion, normes françaises obligatoires, taxation GAFA élargie) est soumise à un bras de fer avec Bruxelles. Le programme assume ce rapport de force. Le scénario d'une sortie de l'UE (Franxit) reste à chiffrer séparément dans un second temps.</div>
+
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE 11 : AVIS -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="avis">
+
+  <div class="ch"><span class="icon">💬</span><h2>Donnez votre avis</h2></div>
+  <div class="lead">Ce programme est un travail en cours. Vos retours nous aident à l'affiner, identifier les points faibles, et enrichir la réflexion. Toutes les contributions sont bienvenues — accord ou désaccord, les deux sont utiles.</div>
+
+  <div class="form-section">
+    <h2>Votre évaluation du programme</h2>
+    <div class="sub">Quelques questions sur les grandes lignes — 3 minutes maximum.</div>
+
+    <div class="form-group">
+      <label>Votre avis global sur le programme</label>
+      <div class="rating-row" id="global-rating">
+        <button type="button" class="rating-btn" onclick="rate(this,'global')">👍 Favorable</button>
+        <button type="button" class="rating-btn" onclick="rate(this,'global')">🤔 Mitigé</button>
+        <button type="button" class="rating-btn" onclick="rate(this,'global')">👎 Défavorable</button>
+        <button type="button" class="rating-btn" onclick="rate(this,'global')">❓ Besoin de plus d'infos</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>La mesure qui vous convainc le plus</label>
+      <select id="mesure-pos">
+        <option value="">— Sélectionnez —</option>
+        <option>Revenu Universel (950 €/mois)</option>
+        <option>Flat Tax 28% à assiette large</option>
+        <option>Revalorisation des soignants</option>
+        <option>Revalorisation des enseignants</option>
+        <option>Programme nucléaire EPR2</option>
+        <option>Doublement du ferroviaire</option>
+        <option>Isolation des bâtiments "Réno Totale"</option>
+        <option>Légalisation du cannabis</option>
+        <option>Réforme de la Justice (prisons + magistrats)</option>
+        <option>Vote obligatoire + référendums facilités</option>
+        <option>Autre</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>La mesure qui vous pose le plus de questions</label>
+      <select id="mesure-neg">
+        <option value="">— Sélectionnez —</option>
+        <option>Revenu Universel — financement pendant la transition</option>
+        <option>Flat Tax — impact sur les hauts revenus</option>
+        <option>Transition retraites — les moins de 45 ans</option>
+        <option>Position vis-à-vis de l'UE</option>
+        <option>Nucléaire — gestion des déchets</option>
+        <option>Ferroviaire — délais de réalisation</option>
+        <option>Agriculture bio — coût pour les consommateurs</option>
+        <option>Peine de mort — risque CEDH</option>
+        <option>Octennat — durée trop longue</option>
+        <option>Autre</option>
+      </select>
+    </div>
+
+    <div class="section-form-divider"><span>Votre profil (facultatif)</span></div>
+
+    <div class="g2">
+      <div class="form-group">
+        <label>Tranche d'âge</label>
+        <select id="age">
+          <option value="">— Facultatif —</option>
+          <option>Moins de 30 ans</option>
+          <option>30–44 ans</option>
+          <option>45–59 ans</option>
+          <option>60 ans et +</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Situation professionnelle</label>
+        <select id="situation">
+          <option value="">— Facultatif —</option>
+          <option>Salarié secteur privé</option>
+          <option>Fonctionnaire / secteur public</option>
+          <option>Indépendant / chef d'entreprise</option>
+          <option>Étudiant(e)</option>
+          <option>Retraité(e)</option>
+          <option>En recherche d'emploi</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="form-group">
+        <label>Niveau d'étude</label>
+        <select id="niveau-etude">
+          <option value="">— Facultatif —</option>
+          <option>Sans diplôme / Brevet</option>
+          <option>CAP / BEP</option>
+          <option>Baccalauréat</option>
+          <option>Bac +2 / Bac +3</option>
+          <option>Bac +5 (Master, ingénieur...)</option>
+          <option>Doctorat</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Catégorie socio-professionnelle</label>
+        <select id="categorie-socio-pro">
+          <option value="">— Facultatif —</option>
+          <option>Agriculteur exploitant</option>
+          <option>Artisan / Commerçant</option>
+          <option>Chef d'entreprise / Entrepreneur</option>
+          <option>Cadre / Profession intellectuelle supérieure</option>
+          <option>Profession intermédiaire</option>
+          <option>Employé</option>
+          <option>Ouvrier</option>
+          <option>Sans activité professionnelle</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Votre commentaire libre (facultatif)</label>
+      <textarea id="commentaire" placeholder="Ce qui manque, ce qui devrait être précisé, un désaccord de fond, une idée complémentaire..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Email (pour être tenu informé des évolutions — facultatif)</label>
+      <input type="email" id="email" placeholder="votre@email.fr">
+    </div>
+
+
+    <button class="form-submit" id="submit-btn" onclick="submitForm()">Envoyer mon avis</button>
+
+    <div class="form-success" id="form-success">
+      ✅ Merci pour votre contribution ! Votre avis a bien été enregistré et sera pris en compte dans la prochaine version du programme.
+    </div>
+
+    <div class="form-error" id="form-error" style="display:none;margin-top:1rem;padding:.9rem 1rem;border-radius:6px;background:rgba(184,50,50,.08);border:1px solid rgba(184,50,50,.3);color:var(--rouge);font-size:.88rem;line-height:1.6;">
+      ⚠️ L'envoi a échoué. Vérifiez votre connexion et réessayez, ou écrivez-nous directement.
+    </div>
+  </div>
+
+  <div class="note b"><strong>Note sur la confidentialité :</strong> Les données collectées sont utilisées uniquement pour affiner le programme. Aucune information n'est partagée avec des tiers. L'email est facultatif et sert uniquement à vous tenir informé des évolutions.</div>
+
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ══════════════════════════════════════════
+// FORMULAIRE AVIS — envoi vers Formspree
+// ══════════════════════════════════════════
+// 1. Crée un compte gratuit sur https://formspree.io
+// 2. Crée un formulaire, il te donne une URL du type https://formspree.io/f/xxxxxxxx
+// 3. Remplace la valeur ci-dessous par ton URL de formulaire.
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xbdvepnk";
+
+let selectedRating = "";
+
+function rate(btn, group) {
+  const row = btn.closest('.rating-row');
+  row.querySelectorAll('.rating-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (group === 'global') selectedRating = btn.textContent.trim();
+}
+
+async function submitForm() {
+  const btn = document.getElementById('submit-btn');
+  const errorBox = document.getElementById('form-error');
+  errorBox.style.display = 'none';
+
+  if (!selectedRating) {
+    errorBox.textContent = '⚠️ Merci de sélectionner un avis global avant d\'envoyer.';
+    errorBox.style.display = 'block';
+    errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  if (FORMSPREE_ENDPOINT.includes('VOTRE_ID_FORMULAIRE')) {
+    errorBox.textContent = '⚠️ Le formulaire n\'est pas encore connecté (endpoint Formspree manquant). Contacte l\'administrateur du site.';
+    errorBox.style.display = 'block';
+    return;
+  }
+
+  const payload = {
+    avis_global: selectedRating,
+    mesure_forte: document.getElementById('mesure-pos').value,
+    mesure_a_questions: document.getElementById('mesure-neg').value,
+    tranche_age: document.getElementById('age').value,
+    situation_pro: document.getElementById('situation').value,
+    niveau_etude: document.getElementById('niveau-etude').value,
+    categorie_socio_pro: document.getElementById('categorie-socio-pro').value,
+    commentaire: document.getElementById('commentaire').value,
+    email: document.getElementById('email').value,
+    document_source: "Vert Canard — Programme Consolidé",
+    horodatage: new Date().toISOString(),
+    _subject: "Nouveau retour — Programme Vert Canard"
+  };
+
+  btn.disabled = true;
+  btn.textContent = 'Envoi en cours…';
+
+  try {
+    const response = await fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (response.ok) {
+      btn.style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    } else {
+      throw new Error('Réponse non-OK du serveur');
+    }
+  } catch (err) {
+    errorBox.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = 'Envoyer mon avis';
+  }
+}
+
+// Smooth progress bar animation on page load
+document.addEventListener('DOMContentLoaded', () => {
+  const fills = document.querySelectorAll('.prog-fill');
+  fills.forEach(f => {
+    const w = f.style.width;
+    f.style.width = '0';
+    setTimeout(() => { f.style.transition = 'width 1s ease'; f.style.width = w; }, 200);
+  });
+});
+</script>
+
+</body>
+</html>
